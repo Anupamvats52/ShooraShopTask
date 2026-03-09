@@ -1,0 +1,137 @@
+.fashionSection {
+  margin-top: 4rem;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.fashionCard {
+  flex: 1;
+  background-color: #fdf0ed; /* Peach/Blush background */
+  border-radius: 32px;
+  padding: 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  cursor: pointer;
+  min-height: 480px;
+}
+
+.fashionCard:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-md);
+}
+
+.fashionContent {
+  z-index: 2;
+  flex: 1;
+  max-width: 55%;
+}
+
+.fashionContent h2 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  color: var(--primary);
+  line-height: 1.1;
+}
+
+.fashionContent p {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  max-width: 300px;
+}
+
+.seeMore {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+  display: inline-block;
+  margin-bottom: 3rem;
+}
+
+.magazineBadge {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  padding: 1.5rem;
+  border-radius: 20px;
+  width: fit-content;
+}
+
+.badgeLine {
+  width: 3px;
+  height: 40px;
+  background-color: var(--accent);
+  border-radius: 2px;
+}
+
+.badgeText {
+  display: flex;
+  flex-direction: column;
+}
+
+.badgeText strong {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.badgeText span {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.fashionImage {
+  position: absolute;
+  right: -5%;
+  bottom: 0;
+  width: 50%;
+  height: 100%;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+}
+
+.fashionImage img {
+  width: 100%;
+  height: 95%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.1));
+  transition: var(--transition);
+}
+
+.fashionCard:hover .fashionImage img {
+  transform: scale(1.05) translateX(-5px);
+}
+
+@media (max-width: 1200px) {
+  .fashionContent h2 {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .fashionSection {
+    flex-direction: column;
+  }
+  .fashionCard {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 600px) {
+  .fashionContent h2 {
+    font-size: 1.8rem;
+  }
+  .fashionImage {
+    opacity: 0.5;
+  }
+}

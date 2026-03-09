@@ -1,0 +1,100 @@
+.infoBarWrapper {
+  margin-top: 3rem;
+  margin-bottom: 2rem;
+}
+
+.scrollContainer {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding: 1rem 0 2rem;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;  /* IE and Edge */
+}
+
+.scrollContainer::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+.card {
+  flex: 0 0 280px;
+  background-color: #fcebeb; /* Light reddish/pinkish background */
+  border-radius: 24px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  cursor: pointer;
+  position: relative;
+  transition: var(--transition);
+  border: 1px solid transparent;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  background-color: #fff;
+  box-shadow: var(--shadow-md);
+  border-color: #ffdada;
+}
+
+.card.active {
+  background-color: #fff;
+  box-shadow: var(--shadow-md);
+  border-color: #ff7675;
+}
+
+.iconBox {
+  background-color: #fff;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.avatarIcon {
+  color: #ff7675;
+}
+
+.card.active .iconBox {
+  color: #ff7675;
+}
+
+.textBox {
+  display: flex;
+  flex-direction: column;
+}
+
+.textBox strong {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.textBox span {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.indicator {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background-color: #ff7675; /* Coral/Red indicator */
+  border-radius: 10px 10px 0 0;
+}
+
+@media (max-width: 768px) {
+  .card {
+    flex: 0 0 240px;
+    padding: 1.2rem;
+  }
+}

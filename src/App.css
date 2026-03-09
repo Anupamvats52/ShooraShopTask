@@ -1,0 +1,21 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.footer {
+  margin-top: 5rem;
+  padding: 3rem 0;
+  border-top: 1px solid #eee;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .sub-features {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

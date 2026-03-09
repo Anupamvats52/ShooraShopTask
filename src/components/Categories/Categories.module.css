@@ -1,0 +1,165 @@
+.categorySection {
+  margin-top: 4rem;
+}
+
+.sectionTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.categoryCard {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  aspect-ratio: 1; /* Makes the card square */
+  cursor: pointer;
+  background-color: var(--bg-secondary);
+}
+
+.imageWrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.bgImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 30%, transparent 60%);
+  display: flex;
+  align-items: flex-end;
+  padding: 2rem;
+  transition: background 0.4s ease;
+}
+
+.label {
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  transform: translateY(0);
+  transition: transform 0.4s ease;
+}
+
+/* Hover Effects */
+.categoryCard:hover .bgImage {
+  transform: scale(1.1);
+}
+
+.categoryCard:hover .overlay {
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.5) 40%, transparent 70%);
+}
+
+.categoryCard:hover .label {
+  transform: translateY(-5px);
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Promo Banners */
+.promoSection {
+  margin-top: 4rem;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.promoCard {
+  flex: 1;
+  background-color: #fcebeb; /* Soft pinkish/salmon */
+  border-radius: 32px;
+  padding: 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  cursor: pointer;
+  min-height: 280px;
+}
+
+.promoCard:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-md);
+  background-color: #fdb9b9; /* Slightly deeper pink on hover */
+}
+
+.promoContent {
+  z-index: 2;
+  flex: 1;
+}
+
+.promoContent h2 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+  line-height: 1.1;
+  max-width: 250px;
+}
+
+.shopLink {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: inline-block;
+}
+
+.shopLink:hover {
+  color: var(--accent);
+}
+
+.promoImage {
+  position: absolute;
+  right: -5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50%;
+  height: 90%;
+  z-index: 1;
+  transition: var(--transition);
+}
+
+.promoImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15));
+}
+
+.promoCard:hover .promoImage {
+  transform: translateY(-55%) scale(1.05);
+}
+
+@media (max-width: 1024px) {
+  .promoSection {
+    flex-direction: column;
+  }
+}
